@@ -3,10 +3,9 @@ package org.aspen_ddp.aspen.amoebafs.impl.simple
 import scala.language.implicitConversions
 import java.nio.{ByteBuffer, ByteOrder}
 import java.util.UUID
-
-import org.aspen_ddp.aspen.client.tkvl._
-import org.aspen_ddp.aspen.client.{AspenClient, ObjectAllocator, RegisteredTypeFactory, Transaction}
-import org.aspen_ddp.aspen.common.objects._
+import org.aspen_ddp.aspen.client.tkvl.*
+import org.aspen_ddp.aspen.client.{AspenClient, DataObjectState, ObjectAllocator, RegisteredTypeFactory, Transaction}
+import org.aspen_ddp.aspen.common.objects.*
 import org.aspen_ddp.aspen.amoebafs.DirectoryInode
 
 import scala.concurrent.{ExecutionContext, Future, Promise}
@@ -21,10 +20,14 @@ class SimpleDirectoryRootManager(client: AspenClient,
 
   override def typeId: RootManagerTypeId = RootManagerTypeId(typeUUID)
 
-  private def getRoot(): Future[RData] = {
+  private def getRoot(oInodeDos: Option[DataObjectState] = None): Future[RData] = {
     val p = Promise[RData]()
 
-    client.read(inodePointer).onComplete {
+    val fInodeDos = oInodeDos match
+      case None => client.read(inodePointer)
+      case Some(idos) => Future.successful(idos)
+
+    fInodeDos.onComplete {
       case Failure(err) => p.failure(err)
       case Success(inodeDos) =>
         val inode = DirectoryInode(client, inodeDos.data)
@@ -106,18 +109,22 @@ class SimpleDirectoryRootManager(client: AspenClient,
 
   override def createInitialNode(contents: Map[Key,Value])(using tx: Transaction): Future[AllocationRevisionGuard] = {
     for {
-      RData(root, _, _) <- getRoot()
-      alloc <- root.nodeAllocator.getAllocatorForTier(0)
       dos <- client.read(inodePointer)
+      RData(root, _, onode) <- getRoot(Some(dos))
+      alloc <- root.nodeAllocator.getAllocatorForTier(0)
       rptr <- alloc.allocateKeyValueObject(ObjectRevisionGuard(inodePointer, dos.revision), contents)
     } yield {
       val dinode = DirectoryInode(client, dos.data)
       val newRoot = Root(0, root.ordering, Some(rptr), root.nodeAllocator)
       val newInode = dinode.setContentTree(newRoot)
+      
       tx.overwrite(inodePointer, dos.revision, newInode.toArray)
-      tx.result.map { _ =>
-        ()
-      }
+
+      onode.foreach: _ =>
+        // Check for a race condition where multiple concurrent attempts to
+        // create the initial node might clash with each other
+        tx.invalidateTransaction(new Exception("Initial TKVL node already exists."))
+      
       ObjectRevisionGuard(inodePointer, dos.revision)
     }
   }
