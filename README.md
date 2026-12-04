@@ -32,7 +32,7 @@ Currently, AmoebaFS is very much in the experimental stage. The core
 functionality is implemented but it has seen little practical testing. It
 consists of about 6k lines of code and is a good example of how to use
 Aspen. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
-[Architecture](https://github.com/aspen-ddp/aspen/blob/main/Architecture.md) documents for additional information.
+[Architecture](https://github.com/aspen-ddp/aspen/blob/main/docs/Architecture.md) documents for additional information.
 
 ## Building
 AmoebaFS uses [Aspen](https://github.com/aspen-ddp/aspen) as a library. Aspen is not published to a public repository yet, so build it first. This
