@@ -33,7 +33,7 @@ object AmoebaNFS {
   import scala.language.implicitConversions
   import scala.Conversion
 
-  /** Placeholder FSSTAT capacity until real usage accounting exists (Todo.txt backlog). Large enough that no client
+  /** Placeholder FSSTAT capacity until real usage accounting exists (Backlog.txt). Large enough that no client
     * runs out of space or inodes, obviously fake in df (1.0E), and far below Long.MaxValue so client arithmetic
     * cannot overflow. Used space and files are reported as 0, meaning unknown.
     */
@@ -838,4 +838,3 @@ class AmoebaNFS(val fs: FileSystem,
 
   def getCasePreserving: Boolean = true
 }
-

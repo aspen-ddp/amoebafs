@@ -1,6 +1,7 @@
 # AmoebaFS
 
-AmoebaFS is being co-developed alongside Aspen as its first real-world use case to
+AmoebaFS is a distributed file system built on top of [Aspen](https://github.com/aspen-ddp/aspen).
+It is being co-developed alongside Aspen as its first real-world use case to
 keep the design and implementation grounded in reality and to verify that it can be
 effectively employed to build a practical solution.
 
@@ -30,8 +31,65 @@ kinds of features. To name a few:
 Currently, AmoebaFS is very much in the experimental stage. The core
 functionality is implemented but it has seen little practical testing. It
 consists of about 6k lines of code and is a good example of how to use
-Aspen. Please refer to the [Readme](README.md) and 
-[Architecture](Architecture.md) documents for additional information.
+Aspen. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
+[Architecture](https://github.com/aspen-ddp/aspen/blob/main/Architecture.md) documents for additional information.
+
+## Building
+AmoebaFS uses [Aspen](https://github.com/aspen-ddp/aspen) as a library. Aspen is not published to a public repository yet, so build it first. This
+needs a JDK, version 22 or newer, and sbt (the Scala Build Tool):
+
+```
+git clone https://github.com/aspen-ddp/aspen.git
+cd aspen
+git submodule update --init
+sbt publishLocal
+```
+
+Then, in a checkout of this repository beside it:
+
+```
+sbt compile
+```
+
+Run `sbt publishLocal` in Aspen again after any change to it that should be seen here. `sbt test` runs the tests, which
+need no running Aspen system.
+
+## NFS server demo
+
+<p align="center">
+  <img src="assets/amoebafs-demo.png" alt="Amoeba NFS Demo Architecture" width="700">
+</p>
+
+First start an Aspen system. From the Aspen checkout, these commands create one under
+`/tmp/aspen-test` and run its host. [Aspen's Readme](https://github.com/aspen-ddp/aspen#running-an-aspen-system)
+explains them:
+```
+mkdir -p /tmp/aspen-test
+./aspen bootstrap /tmp/aspen-test/bootstrap-host bootstrap-host 127.0.0.1 replication 2 3 3 \
+    --output-client-config /tmp/aspen-test/aspen-client-config.yaml
+./aspen host /tmp/aspen-test/bootstrap-host
+```
+
+In a second terminal, from the checkout of this repository, create a filesystem. It is stored in
+the storage pool or allocation group given. In a freshly bootstrapped system, use the storage pool
+`aspen-bootstrap`. Any number of filesystems may coexist, each under its own name;
+`./amoebafs list <config>` shows them.
+```
+./amoebafs create /tmp/aspen-test/aspen-client-config.yaml myfs aspen-bootstrap
+```
+
+Then launch the AmoebaFS NFS server process to allow clients to attach to the file system via the
+normal NFS mounting process for the client machine. Only NFSv4 (4.1) is served, on TCP port
+2049; NFSv3 is not supported, and no rpcbind service is needed.
+```
+./amoebafs serve /tmp/aspen-test/aspen-client-config.yaml myfs
+```
+
+To use the AmoebaFS file system, just mount it like you would any other NFS filesystem. On Linux,
+execute the following to mount it at /mnt:
+```
+umount -f /mnt; mount -v -t nfs4 -o "vers=4.1" <Server IP Address>:/ /mnt
+```
 
 ## Directory settings
 
