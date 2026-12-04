@@ -1,22 +1,16 @@
 # AmoebaFS
 
 AmoebaFS is a distributed file system built on top of [Aspen](https://github.com/aspen-ddp/aspen).
-It is being co-developed alongside Aspen as its first real-world use case to
-keep the design and implementation grounded in reality and to verify that it can be
-effectively employed to build a practical solution.
-
 The goal of AmoebaFS isn't to build a better Ceph or Gluster, rather it is intended
 to provide a distributed system with maximal flexibility and the ability to adapt,
 on-the-fly to a changing runtime environment. This is why it was named after the
 mighty Amoeba.
 
-The implementation of AmoebaFS takes maximum advantage of what Aspen is capable
-of and serves to both test and demonstrate its capabilities.
-
 Presently, AmoebaFS consists of a very simple and straight-forward implementation
 of a traditional POSIX file system that is exported to the outside world as NFSv4.1
-via the dCache NFS library. In the future though, it could be extended to support all
-kinds of features. To name a few:
+via the dCache NFS library. Aspen is an extremely flexible system though and AmoebaFS
+can take advantage of that in a number of ways. Beyond the basics currently provided,
+the implementation could be extended to support all kinds of features. To name a few:
 
 * UnionFS style system. Read-only root w/ CopyOnWrite to writable layers
 * All writes to NVMe w/ background migration to slower media
@@ -28,11 +22,93 @@ kinds of features. To name a few:
   * Could have implementation optimized for concurrent write access
   * Optimizations for append-only log files
 
-Currently, AmoebaFS is very much in the experimental stage. The core
-functionality is implemented but it has seen little practical testing. It
-consists of about 6k lines of code and is a good example of how to use
-Aspen. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
+## Current Status
+
+AmoebaFS is very much in the experimental stage at the moment. The core functionality is implemented
+but it has seen little practical testing. It consists of about 6k lines of code and is a good example
+of how to design a system on top of Aspen. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
 [Architecture](https://github.com/aspen-ddp/aspen/blob/main/docs/Architecture.md) documents for additional information.
+
+### Placement by media type and region
+
+Inodes, directories and file content are each allocated from their own allocator, which is an
+Aspen storage pool or allocation group. Inodes and directories can therefore be kept on NVMe, where
+small random reads are fast, while bulk data goes to spinning disks.
+
+Allocators are assigned through the directory hierarchy. Each of the three can be set on any
+directory and applies to everything created in and below it, until a directory further down
+overrides it. Settings can be changed while the filesystem is in use. They take effect for new files
+and directories, and existing ones stay where they are.
+
+As Aspen's storage pools are placed on sets of storage devices, which may be organized by location
+as well as by media type, this can be used to isolate portions of a global file system to specific
+regions, and to specific media types within those regions. For example:
+
+| Directory | Inodes and directories | File content |
+|---|---|---|
+| `/` | Replicated across regions, NVMe | Erasure-coded across regions, HDD |
+| `/sacramento` | NVMe in Sacramento | HDD in Sacramento |
+| `/sacramento/scratch` | Inherited: NVMe in Sacramento | NVMe in Sacramento |
+| `/dallas` | NVMe in Dallas | HDD in Dallas |
+
+The one exception is the inode table, which maps inode numbers to inodes. There is one per
+filesystem, and it stays in the allocator the filesystem was created on. See
+[Directory settings](#directory-settings) for the details and the commands.
+
+### Efficient I/O on erasure-coded files
+
+File content is stored in segments of up to 4 MiB, each a separate Aspen object. The best home for
+them is a pool that combines two of Aspen's options:
+
+* The `random-access-reed-solomon` IDA, an erasure code laid out so that objects can be appended to,
+  read in byte ranges and partially overwritten
+* The `fsif` (Fixed Size Indexed File) storage backend, which is designed for large numbers of
+  similarly sized objects and handles appends and small writes into large ones efficiently
+
+With these, reads fetch only the parts of a segment they need, appends send only the new data and its
+parity, and overwrites read and write little more than the bytes being replaced. The entire
+erasure-coded object does not have to be rewritten for every small change, which is something
+existing object storage systems rarely support. Bulk data gets the space efficiency of erasure
+coding without giving up normal file system access patterns.
+
+Replicated pools support ranged I/O as well. Pools using the plain `reed-solomon` IDA also work for
+file content but every partial update rewrites a whole segment. Aspen's
+[Operation](https://github.com/aspen-ddp/aspen/blob/main/docs/Operation.md#fsif-pools) document
+describes how to create FSIF pools.
+
+### Other highlights
+
+* **POSIX file types and operations** - Regular files, directories, symlinks, hard links, FIFOs,
+  sockets and device nodes. Files may be sparse, and Unix permissions are enforced
+* **Atomic metadata operations** - Creates, links, unlinks and renames, including those that move an
+  entry between directories or replace an existing one, are each a single Aspen transaction. They
+  happen completely or not at all. Likewise, each write to a segment updates the file's size and
+  modification time in the same transaction
+* **Crash-only design** - There is no clean shutdown and no fsck. Servers may be killed at any time.
+  The content of deleted and truncated files is freed by durable tasks, which another server
+  resumes if the one running them dies
+* **NFS durability semantics** - Writes are buffered and merged for throughput, and are durable once
+  the client's `fsync` returns
+* **Multiple servers** - Any number of NFS servers can serve the same filesystem, as all of its state
+  is in Aspen. Changes made through one server can take a moment to show on the others
+* **Multiple filesystems** - Many filesystems can share one Aspen system, each with its own name and
+  its own choice of pools
+* **Scalable directories** - Directories, file indexes and the inode table are distributed B-Tree-like
+  structures that grow with their content. Listing a large directory reads only the entries returned
+* **Pluggable implementations** - Each inode records the type of its implementation, so different
+  file and directory implementations can coexist in one filesystem. They are selected through the
+  directory hierarchy, just as allocators are. Only the `simple` one exists so far
+* **Online operations from Aspen** - Pools can be added to allocation groups, migrated to other devices
+  or sites, and rebuilt after the loss of a drive, all while the filesystem is in use
+
+### Current limitations
+
+* Access control lists, pNFS and NFSv3 are not supported
+* File locks are held by each NFS server separately, so they do not protect against clients of another
+* `df` shows placeholder values, as there is no usage accounting or quotas yet
+* Device nodes created over NFS lose their major and minor numbers, a limitation of the NFS library
+* Some of the finer POSIX permission rules, such as the sticky bit, are not enforced.
+  [Backlog.txt](Backlog.txt) lists these and other open issues
 
 ## Building
 AmoebaFS uses [Aspen](https://github.com/aspen-ddp/aspen) as a library. Aspen is not published to a public repository yet, so build it first. This
@@ -54,7 +130,7 @@ sbt compile
 Run `sbt publishLocal` in Aspen again after any change to it that should be seen here. `sbt test` runs the tests, which
 need no running Aspen system.
 
-## NFS server demo
+## Running the server
 
 <p align="center">
   <img src="assets/amoebafs-demo.png" alt="Amoeba NFS Demo Architecture" width="700">
