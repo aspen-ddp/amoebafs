@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.cmdline
+package io.github.aspen_ddp.amoebafs.cmdline
 
-import io.github.aspen_ddp.aspen.amoebafs.FileSystem
-import io.github.aspen_ddp.aspen.amoebafs.impl.StaticTypeRegistry
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleFileSystem
-import io.github.aspen_ddp.aspen.amoebafs.nfs.{AmoebaNFS, AmoebaNFSOperationExecutor}
+import io.github.aspen_ddp.amoebafs.FileSystem
+import io.github.aspen_ddp.amoebafs.impl.StaticTypeRegistry
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleFileSystem
+import io.github.aspen_ddp.amoebafs.nfs.{AmoebaNFS, AmoebaNFSOperationExecutor}
 import io.github.aspen_ddp.aspen.cmdline.{ClientSession, Command, CommandLineProgram}
 import io.github.aspen_ddp.aspen.cmdline.ClientSession.createAspenClient
 import io.github.aspen_ddp.aspen.cmdline.CommandSupport.{awaitAndReport, configureLogging, list_entries}

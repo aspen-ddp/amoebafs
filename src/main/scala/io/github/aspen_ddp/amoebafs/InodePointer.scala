@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import java.nio.ByteBuffer
 import java.util.UUID

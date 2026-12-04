@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.cmdline
+package io.github.aspen_ddp.amoebafs.cmdline
 
-import io.github.aspen_ddp.aspen.amoebafs.*
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidInode, RootNeedsAllocator, UnknownAllocator, UnsuitableDataAllocator,
+import io.github.aspen_ddp.amoebafs.*
+import io.github.aspen_ddp.amoebafs.error.{InvalidInode, RootNeedsAllocator, UnknownAllocator, UnsuitableDataAllocator,
   UnusableImplementation}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleImplementations
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleImplementations
 import io.github.aspen_ddp.aspen.client.{AspenClient, GroupObjectAllocatorId, ObjectAllocatorId, PoolObjectAllocatorId}
 import io.github.aspen_ddp.aspen.cmdline.ConfigError
 

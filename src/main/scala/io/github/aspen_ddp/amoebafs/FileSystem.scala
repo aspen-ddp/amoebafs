@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import java.util.UUID
 
@@ -10,7 +10,7 @@ import io.github.aspen_ddp.aspen.common.ida.IDA
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
 import io.github.aspen_ddp.aspen.common.transaction.TransactionId
 import io.github.aspen_ddp.aspen.compute.TaskExecutor
-import io.github.aspen_ddp.aspen.amoebafs.error.{CorruptedInode, InvalidInode, UnknownAllocator, UnknownFileImplementation,
+import io.github.aspen_ddp.amoebafs.error.{CorruptedInode, InvalidInode, UnknownAllocator, UnknownFileImplementation,
   UnsuitableDataAllocator, UnusableImplementation}
 import scribe.Logging
 

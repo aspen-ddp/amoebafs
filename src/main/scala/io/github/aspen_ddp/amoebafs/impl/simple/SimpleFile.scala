@@ -1,11 +1,11 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.Transaction
 import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.ida.IDA
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectRevision}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleBaseFile.FileOperation
-import io.github.aspen_ddp.aspen.amoebafs.{ContentChange, File, FileHandle, FileInode, FilePointer, FileSystem, Inode}
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleBaseFile.FileOperation
+import io.github.aspen_ddp.amoebafs.{ContentChange, File, FileHandle, FileInode, FilePointer, FileSystem, Inode}
 
 import scala.concurrent.{ExecutionContext, Future, Promise}
 

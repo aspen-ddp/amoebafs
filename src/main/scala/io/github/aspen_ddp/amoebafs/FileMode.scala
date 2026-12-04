@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 object FileMode {
   val S_IFMT    = 0xf000 // bit mask for the file type bit field

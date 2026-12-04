@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
 import scala.language.implicitConversions
 import java.io.IOException
@@ -6,14 +6,14 @@ import java.nio.ByteBuffer
 import java.util.concurrent.CompletionException
 import com.github.blemale.scaffeine.{LoadingCache, Scaffeine}
 import io.github.aspen_ddp.aspen.client.TransientReadError
-import io.github.aspen_ddp.aspen.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory, InvalidInode, IsADirectory, MoveIntoOwnSubtree, NameTooLong, NotADirectory, WriteFailed}
-import io.github.aspen_ddp.aspen.amoebafs.{BaseFile, BlockDevice, BlockDeviceInode, CharacterDevice, CharacterDeviceInode, Directory, DirectoryInode, File, FileHandle, FileInode, FileSystem, FileType, InodePointer, SymlinkInode, SetAttributes, Symlink, Timespec}
+import io.github.aspen_ddp.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory, InvalidInode, IsADirectory, MoveIntoOwnSubtree, NameTooLong, NotADirectory, WriteFailed}
+import io.github.aspen_ddp.amoebafs.{BaseFile, BlockDevice, BlockDeviceInode, CharacterDevice, CharacterDeviceInode, Directory, DirectoryInode, File, FileHandle, FileInode, FileSystem, FileType, InodePointer, SymlinkInode, SetAttributes, Symlink, Timespec}
 import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
 
 import javax.security.auth.Subject
 import scribe.Logging
-import io.github.aspen_ddp.aspen.amoebafs.nfs.AmoebaNFS.given_Conversion_Long_Inode
+import io.github.aspen_ddp.amoebafs.nfs.AmoebaNFS.given_Conversion_Long_Inode
 import org.dcache.nfs.ChimeraNFSException
 import org.dcache.nfs.util.UnixSubjects
 import org.dcache.nfs.status.{DelayException, ExistException, FBigException, InvalException, IsDirException, NameTooLongException, NfsIoException, NoEntException, NotDirException, NotEmptyException, NotSuppException, StaleException}
@@ -286,7 +286,7 @@ class AmoebaNFS(val fs: FileSystem,
                 readdirBatchSize: Int = 64) extends VirtualFileSystem with Logging {
 
   import AmoebaNFS._
-  import io.github.aspen_ddp.aspen.amoebafs.nfs.AmoebaNFS.given_Conversion_Inode_Long
+  import io.github.aspen_ddp.amoebafs.nfs.AmoebaNFS.given_Conversion_Inode_Long
 
   given ExecutionContext = ec
 

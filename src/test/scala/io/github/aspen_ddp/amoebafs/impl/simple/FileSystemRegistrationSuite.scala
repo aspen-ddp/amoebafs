@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.{IntegrationTestSuite, PinAudit, TestNetwork}
 import io.github.aspen_ddp.aspen.client.registries.NamespacedUUIDRegistry
 import io.github.aspen_ddp.aspen.common.transaction.KeyValueUpdate
-import io.github.aspen_ddp.aspen.amoebafs.{FileSystem, FileType}
+import io.github.aspen_ddp.amoebafs.{FileSystem, FileType}
 import io.github.aspen_ddp.aspen.client.ObjectAllocator
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.common.objects.{KeyAlreadyExists, KeyValueObjectPointer}

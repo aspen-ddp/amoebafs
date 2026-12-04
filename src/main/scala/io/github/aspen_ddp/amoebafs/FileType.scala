@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidFileMode, InvalidPointer}
+import io.github.aspen_ddp.amoebafs.error.{InvalidFileMode, InvalidPointer}
 
 object FileType extends Enumeration {
   import FileMode._

@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, FilePointer}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FilesSystemTestSuite
+import io.github.aspen_ddp.amoebafs.{Directory, FilePointer}
+import io.github.aspen_ddp.amoebafs.impl.simple.FilesSystemTestSuite
 import io.github.aspen_ddp.aspen.client.Transaction
 import io.github.aspen_ddp.aspen.common.DataBuffer
 

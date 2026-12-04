@@ -37,7 +37,7 @@ Each is pinned by a test in the task named.
 
 ## Files
 
-| File (below `src/main/scala/org/aspen_ddp/aspen/amoebafs/`) | Change |
+| File (below `src/main/scala/org/aspen_ddp/amoebafs/`) | Change |
 |---|---|
 | `impl/simple/SimpleFile.scala` | Requires its data IDA |
 | `impl/simple/SimpleFileSystem.scala` | `create`, `load`, constructor |

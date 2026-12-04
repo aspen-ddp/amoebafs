@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
 import io.github.aspen_ddp.aspen.LogCapture
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FilesSystemTestSuite
+import io.github.aspen_ddp.amoebafs.impl.simple.FilesSystemTestSuite
 import org.dcache.nfs.util.UnixSubjects
 import org.dcache.nfs.vfs.Stat
 import org.dcache.nfs.vfs.VirtualFileSystem.StabilityLevel

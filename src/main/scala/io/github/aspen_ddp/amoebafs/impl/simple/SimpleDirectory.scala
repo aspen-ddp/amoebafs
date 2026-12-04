@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import scala.language.implicitConversions
 import io.github.aspen_ddp.aspen.client.KeyValueObjectState.ValueState
@@ -6,9 +6,9 @@ import io.github.aspen_ddp.aspen.client.{AspenClient, InvalidObject, KeyValueObj
 import io.github.aspen_ddp.aspen.client.tkvl.{KVObjectRootManager, KeyValueListNode, NodeSizeExceeded, PutRequirement, Root, TKVLInsert, TieredKeyValueList}
 import io.github.aspen_ddp.aspen.common.objects.{Key, ObjectRevision, Value}
 import io.github.aspen_ddp.aspen.common.transaction.KeyValueUpdate
-import io.github.aspen_ddp.aspen.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory,
+import io.github.aspen_ddp.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory,
   InvalidInode, IsADirectory, NameTooLong, NotADirectory, RootNeedsAllocator}
-import io.github.aspen_ddp.aspen.amoebafs.{BaseFile, Directory, DirectoryEntry, DirectoryKey, DirectoryInode,
+import io.github.aspen_ddp.amoebafs.{BaseFile, Directory, DirectoryEntry, DirectoryKey, DirectoryInode,
   DirectoryPointer, FileSystem, FileType, Inode, InodePointer, SettingsChange, SettingsGossip, Timespec}
 import scribe.Logging
 import io.github.aspen_ddp.aspen.compute.{DurableTask, DurableTaskFactory, DurableTaskPointer, TaskEnrollment, TaskExecutor, TaskSuperseded}

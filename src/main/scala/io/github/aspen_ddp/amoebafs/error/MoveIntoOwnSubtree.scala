@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs.error
+package io.github.aspen_ddp.amoebafs.error
 
-import io.github.aspen_ddp.aspen.amoebafs.DirectoryPointer
+import io.github.aspen_ddp.amoebafs.DirectoryPointer
 
 /** A move of directory `pointer` would make it its own ancestor (POSIX EINVAL) */
 case class MoveIntoOwnSubtree(pointer: DirectoryPointer) extends FSError {

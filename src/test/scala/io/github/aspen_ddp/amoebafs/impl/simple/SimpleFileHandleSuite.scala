@@ -1,10 +1,10 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.TestTransactions
 
 import io.github.aspen_ddp.aspen.common.DataBuffer
-import io.github.aspen_ddp.aspen.amoebafs.{FileInode, FilePointer, FileSystem}
-import io.github.aspen_ddp.aspen.amoebafs.error.WriteFailed
+import io.github.aspen_ddp.amoebafs.{FileInode, FilePointer, FileSystem}
+import io.github.aspen_ddp.amoebafs.error.WriteFailed
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
 
 import scala.concurrent.{Future, Promise}

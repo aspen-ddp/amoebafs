@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.*
+import io.github.aspen_ddp.amoebafs.*
 import io.github.aspen_ddp.aspen.client.{AspenClient, ObjectAllocator, Transaction}
 import io.github.aspen_ddp.aspen.client.tkvl.{NodeAllocator, Root, SinglePoolNodeAllocator, TreeKind}
 import io.github.aspen_ddp.aspen.common.objects.{IntegerKeyOrdering, KeyOrdering, ObjectRevision}

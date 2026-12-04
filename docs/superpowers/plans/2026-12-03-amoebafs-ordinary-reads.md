@@ -45,7 +45,7 @@
     - `acknowledgedOnly` as today, but this client forgets all outcomes once `change` completes, as all test servers share it: `client.txStatusCache.forgetForTest()`
     - `def undecided(change: => Future[Unit]): Future[() => Unit]`: like `acknowledgedOnly`, also forgetting, but holds every `TxAcceptResponse`, `TxResolved` and `TxFinalized` to every store. So no store, not even the leader, applies `change` until the release
 
-- [ ] **Step 1: Give the test clients a status cache, as production has.** `FilesSystemTestSuite` and `FileSystemRegistrationSuite` override `testHostOptions` with `super.testHostOptions.copy(clientStatusCache = true)`. Check with `grep -rn testHostOptions src/test/scala/org/aspen_ddp/aspen/amoebafs` that no subclass undoes it. Add the helpers above
+- [ ] **Step 1: Give the test clients a status cache, as production has.** `FilesSystemTestSuite` and `FileSystemRegistrationSuite` override `testHostOptions` with `super.testHostOptions.copy(clientStatusCache = true)`. Check with `grep -rn testHostOptions src/test/scala/org/aspen_ddp/amoebafs` that no subclass undoes it. Add the helpers above
 - [ ] **Step 2: Run** `sbt 'testOnly *amoebafs*'`. Expected: all pass. The settled reads are still there
 - [ ] **Step 3: Write the failing test** in `SeparatePoolTreeSuite`. It reads the tree with the plain client, as everything will later:
 
@@ -122,7 +122,7 @@
   - `prepareRequireNotAncestor`: one walk with `readInode(dptr)`. No `recoverWith`. Its scaladoc says that another server's move that is not applied yet can make it refuse wrongly, for a moment
   - `SimpleInodeTable`: `lookup` uses `table`. `SimpleFileSystem.inodeTable` passes one root manager
   - `SimpleDirectory.goneAsInvalidInode` keeps its settled read
-  - Adapt scaladoc that promises more than now holds. Find it with `grep -rnE -i "settled|every change|acknowledged|other servers' changes" src/main/scala/org/aspen_ddp/aspen/amoebafs`. A refresh can miss another server's change until the stores have applied it. A change made by this server is always seen
+  - Adapt scaladoc that promises more than now holds. Find it with `grep -rnE -i "settled|every change|acknowledged|other servers' changes" src/main/scala/org/aspen_ddp/amoebafs`. A refresh can miss another server's change until the stores have applied it. A change made by this server is always seen
 - [ ] **Step 4: Adapt the other tests**
   - `SharedFileSuite`: delete "A directory can be moved into one that another server moved out of it before the stores applied that", `findUnapplied`, `findInChangingDirectory`, the three tests using them, and "A lookup of a name that does not exist reads the directory's inode again only if its refresh was not settled"
   - `SeparatePoolTreeSuite`: delete "a directory can be moved into one whose former parent another server has just deleted"
@@ -241,6 +241,6 @@
   - `Amoebafs.md`: delete the item that begins "Lookups in the tree of a directory or file use slower reads". Add to the paragraph after the list: "Servers do not wait for each other: a change made through one can take a moment to show on others."
   - Scaladoc of `ContentTrees` and the class comment of `SimpleFileContent`, whose "never older than the file's cached inode" now has the accepted gap
   - `Todo.txt`: delete the item, keeping the heading
-- [ ] **Step 8: Check that only the allowed settled reads remain.** `grep -rnE "settledReader|settled = true" src/main/scala/org/aspen_ddp/aspen/amoebafs`. Expected: `FileSystem.readInode`'s choice of reader, `goneAsInvalidInode`, `SimpleFile.read`'s recovery, `ContentTrees.lookups`, and the two in `truncate.shorten`. (`refreshForRetry` passes a condition)
+- [ ] **Step 8: Check that only the allowed settled reads remain.** `grep -rnE "settledReader|settled = true" src/main/scala/org/aspen_ddp/amoebafs`. Expected: `FileSystem.readInode`'s choice of reader, `goneAsInvalidInode`, `SimpleFile.read`'s recovery, `ContentTrees.lookups`, and the two in `truncate.shorten`. (`refreshForRetry` passes a condition)
 - [ ] **Step 9: Run everything.** `sbt 'testOnly *amoebafs*'` five times, then once with all CPUs busy, to find flaky tests. Then `sbt test`. Expected: all pass. A full run of 80 seconds or more means a hang
 - [ ] **Step 10: Commit** `amoebafs: ordinary reads of file content`

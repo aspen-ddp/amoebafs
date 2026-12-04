@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.FileSystem
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FilesSystemTestSuite
+import io.github.aspen_ddp.amoebafs.FileSystem
+import io.github.aspen_ddp.amoebafs.impl.simple.FilesSystemTestSuite
 import org.dcache.nfs.ExportFile
 import org.dcache.nfs.status.AccessException
 import org.dcache.nfs.v4.xdr.nfs4_prot

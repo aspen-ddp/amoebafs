@@ -34,7 +34,7 @@ Each is pinned by a test in the task named.
 
 ## File Structure
 
-| File (under `src/main/scala/org/aspen_ddp/aspen/amoebafs/`) | Responsibility |
+| File (under `src/main/scala/org/aspen_ddp/amoebafs/`) | Responsibility |
 |---|---|
 | `FileImplementation.scala` (new) | The trait and its seven subtraits |
 | `impl/simple/SimpleImplementations.scala` (new) | The seven Simple implementations |
@@ -48,7 +48,7 @@ Each is pinned by a test in the task named.
 **Files:**
 - Create: `FileImplementation.scala`, `impl/simple/SimpleImplementations.scala` (paths as above)
 - Modify: `src/main/protobuf/amoebafs.proto`, and in the AmoebaFS package `Inode.scala`, `Directory.scala:194-227`, `FileSystem.scala`, `impl/simple/SimpleFileSystem.scala`, `impl/StaticTypeRegistry.scala`
-- Test: `src/test/scala/org/aspen_ddp/aspen/amoebafs/InodeSuite.scala`; call sites of `init` in `impl/simple/SimpleFileSystemTestSuite.scala`, `impl/simple/DirectorySuite.scala:1152` and `nfs/AmoebaNFSReaddirSuite.scala:30`
+- Test: `src/test/scala/org/aspen_ddp/amoebafs/InodeSuite.scala`; call sites of `init` in `impl/simple/SimpleFileSystemTestSuite.scala`, `impl/simple/DirectorySuite.scala:1152` and `nfs/AmoebaNFSReaddirSuite.scala:30`
 
 **Interfaces:**
 - Produces:
@@ -150,7 +150,7 @@ git commit -m "amoebafs: inodes carry the UUID of their implementation"
 - Create: `error/UnknownFileImplementation.scala`
 - Modify: `FileSystem.scala:109-183,209`, `impl/simple/InodeRemoval.scala:44-60`, `impl/simple/SimpleFileSystem.scala:159`
 - Delete: `FileFactory.scala`, `impl/simple/SimpleFileFactory.scala`
-- Test: create `src/test/scala/org/aspen_ddp/aspen/amoebafs/impl/simple/FileImplementationSuite.scala`; modify `src/test/scala/org/aspen_ddp/aspen/amoebafs/nfs/AmoebaNFSErrorSuite.scala:72`
+- Test: create `src/test/scala/org/aspen_ddp/amoebafs/impl/simple/FileImplementationSuite.scala`; modify `src/test/scala/org/aspen_ddp/amoebafs/nfs/AmoebaNFSErrorSuite.scala:72`
 
 **Interfaces:**
 - Consumes: everything Task 1 produces
@@ -251,7 +251,7 @@ git commit -m "amoebafs: files are loaded and deleted by their registered implem
 
 **Files:**
 - Modify: `File.scala:69-79`, `FileSystem.scala:211-212`, `impl/simple/SimpleFile.scala`, `impl/simple/SimpleFileSystem.scala:143,179-180`, `Todo.txt`, `Amoebafs.md:29`
-- Test: `src/test/scala/org/aspen_ddp/aspen/amoebafs/impl/simple/FileImplementationSuite.scala`
+- Test: `src/test/scala/org/aspen_ddp/amoebafs/impl/simple/FileImplementationSuite.scala`
 
 **Interfaces:**
 - Consumes: `OtherFile`, `mixedFileSystem()` from Task 2

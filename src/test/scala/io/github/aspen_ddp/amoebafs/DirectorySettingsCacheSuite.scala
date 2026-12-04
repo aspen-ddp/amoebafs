@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import com.github.benmanes.caffeine.cache.Ticker
-import io.github.aspen_ddp.aspen.amoebafs.error.{CircularAncestors, CorruptedInode, InvalidInode}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleImplementations
+import io.github.aspen_ddp.amoebafs.error.{CircularAncestors, CorruptedInode, InvalidInode}
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleImplementations
 import io.github.aspen_ddp.aspen.client.{GroupObjectAllocatorId, ObjectAllocatorId, PoolObjectAllocatorId}
 import io.github.aspen_ddp.aspen.common.allocation_group.AllocationGroupId
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectId}

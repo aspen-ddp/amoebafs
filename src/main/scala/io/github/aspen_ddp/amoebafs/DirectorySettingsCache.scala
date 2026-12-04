@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import com.github.benmanes.caffeine.cache.Ticker
 import com.github.blemale.scaffeine.{Cache, Scaffeine}
-import io.github.aspen_ddp.aspen.amoebafs.error.{CircularAncestors, InvalidInode}
+import io.github.aspen_ddp.amoebafs.error.{CircularAncestors, InvalidInode}
 import io.github.aspen_ddp.aspen.common.objects.ObjectId
 
 import scala.collection.immutable.VectorMap

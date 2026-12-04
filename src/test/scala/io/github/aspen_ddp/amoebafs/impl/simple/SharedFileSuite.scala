@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.PinAudit
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidInode, WriteFailed}
-import io.github.aspen_ddp.aspen.amoebafs.nfs.AmoebaNFS
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryPointer, File, FileHandle, FileInode, FilePointer, FileSystem,
+import io.github.aspen_ddp.amoebafs.error.{InvalidInode, WriteFailed}
+import io.github.aspen_ddp.amoebafs.nfs.AmoebaNFS
+import io.github.aspen_ddp.amoebafs.{DirectoryPointer, File, FileHandle, FileInode, FilePointer, FileSystem,
   InodePointer, InodeTable}
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.common.DataBuffer
@@ -12,8 +12,8 @@ import io.github.aspen_ddp.aspen.client.{InvalidObject, ReadTimeout, Transaction
 import io.github.aspen_ddp.aspen.common.ida.IDA
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectRevision}
 import io.github.aspen_ddp.aspen.common.transaction.TransactionId
-import io.github.aspen_ddp.aspen.amoebafs.Inode
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleBaseFile.FileOperation
+import io.github.aspen_ddp.amoebafs.Inode
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleBaseFile.FileOperation
 
 import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger, AtomicReference}
 import scala.concurrent.duration.*
@@ -595,6 +595,6 @@ object SharedFileSuite:
         def prepareTransaction(pointer: DataObjectPointer, revision: ObjectRevision, inode: Inode)
                               (using tx: Transaction, ec: ExecutionContext): Future[(Inode, () => Future[Unit])] =
           prepare(tx).map: _ =>
-            val updated = inode.update(ctime = Some(io.github.aspen_ddp.aspen.amoebafs.Timespec.now))
+            val updated = inode.update(ctime = Some(io.github.aspen_ddp.amoebafs.Timespec.now))
             tx.overwrite(pointer, revision, updated.toDataBuffer)
             (updated, () => Future.unit))

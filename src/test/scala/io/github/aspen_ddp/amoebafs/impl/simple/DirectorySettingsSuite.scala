@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import com.github.benmanes.caffeine.cache.Ticker
-import io.github.aspen_ddp.aspen.amoebafs.*
-import io.github.aspen_ddp.aspen.amoebafs.error.{RootNeedsAllocator, UnknownAllocator, UnsuitableDataAllocator,
+import io.github.aspen_ddp.amoebafs.*
+import io.github.aspen_ddp.amoebafs.error.{RootNeedsAllocator, UnknownAllocator, UnsuitableDataAllocator,
   UnusableImplementation}
 import io.github.aspen_ddp.aspen.client.{GroupObjectAllocatorId, ObjectAllocatorId, PoolObjectAllocatorId}
 import io.github.aspen_ddp.aspen.common.metadata.IDAPolicy

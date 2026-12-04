@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.{FileSystem, InodePointer}
-import io.github.aspen_ddp.aspen.amoebafs.error.{CorruptedInode, InvalidInode, UnknownFileImplementation, WriteFailed}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FilesSystemTestSuite
+import io.github.aspen_ddp.amoebafs.{FileSystem, InodePointer}
+import io.github.aspen_ddp.amoebafs.error.{CorruptedInode, InvalidInode, UnknownFileImplementation, WriteFailed}
+import io.github.aspen_ddp.amoebafs.impl.simple.FilesSystemTestSuite
 import io.github.aspen_ddp.aspen.client.{CorruptedObject, ReadTimeout}
 import org.dcache.nfs.status.{DelayException, NameTooLongException, NfsIoException, StaleException}
 import org.dcache.nfs.util.UnixSubjects

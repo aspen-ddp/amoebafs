@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import scala.language.implicitConversions
 import io.github.aspen_ddp.aspen.common.DataBuffer
-import io.github.aspen_ddp.aspen.amoebafs.{ContentChange, File, FileHandle, PendingChanges, Timespec}
-import io.github.aspen_ddp.aspen.amoebafs.error.WriteFailed
+import io.github.aspen_ddp.amoebafs.{ContentChange, File, FileHandle, PendingChanges, Timespec}
+import io.github.aspen_ddp.amoebafs.error.WriteFailed
 import scribe.Logging
 
 import scala.collection.immutable.Queue

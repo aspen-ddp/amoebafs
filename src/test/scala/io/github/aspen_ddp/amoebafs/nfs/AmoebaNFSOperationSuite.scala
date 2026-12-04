@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.{FileMode, FilePointer, FileSystem}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FilesSystemTestSuite
+import io.github.aspen_ddp.amoebafs.{FileMode, FilePointer, FileSystem}
+import io.github.aspen_ddp.amoebafs.impl.simple.FilesSystemTestSuite
 import io.github.aspen_ddp.aspen.client.CorruptedObject
 import org.dcache.nfs.{ExportFile, nfsstat}
 import org.dcache.nfs.v4.{CompoundContextBuilder, Stateids}

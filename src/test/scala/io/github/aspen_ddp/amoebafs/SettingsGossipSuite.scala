@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectId}
 import io.github.aspen_ddp.aspen.common.pool.PoolId

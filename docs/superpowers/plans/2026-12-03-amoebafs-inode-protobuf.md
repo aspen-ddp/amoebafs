@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- `amoebafs.proto` imports nothing from `codec.proto`; its package is `org.aspen_ddp.aspen.amoebafs.codec`
+- `amoebafs.proto` imports nothing from `codec.proto`; its package is `org.aspen_ddp.amoebafs.codec`
 - `Inode(client, data)`, `FileInode(client, data)`, `DirectoryInode(client, data)`, `toArray` and `toDataBuffer` keep their signatures. No caller changes
 - Object pointers, the parent `InodePointer` and the TKVL `Root` are `bytes` in their existing encodings
 - `InodePointer`'s binary format does not change
@@ -35,13 +35,13 @@ Each is pinned by a test in Task 1.
 
 **Files:**
 - Create: `src/main/protobuf/amoebafs.proto`
-- Modify: `src/main/scala/org/aspen_ddp/aspen/amoebafs/Inode.scala`
-- Modify: `src/main/scala/org/aspen_ddp/aspen/amoebafs/Timespec.scala` (remove the binary encoding)
+- Modify: `src/main/scala/org/aspen_ddp/amoebafs/Inode.scala`
+- Modify: `src/main/scala/org/aspen_ddp/amoebafs/Timespec.scala` (remove the binary encoding)
 - Modify: `CLAUDE.md:110`, `src/main/scala/org/aspen_ddp/aspen/common/network/CLAUDE.md:4`, `Todo.txt`
-- Test: `src/test/scala/org/aspen_ddp/aspen/amoebafs/InodeSuite.scala`
+- Test: `src/test/scala/org/aspen_ddp/amoebafs/InodeSuite.scala`
 
 **Interfaces:**
-- Produces: `Inode.apply(client: AspenClient, content: DataBuffer): Inode`, `FileInode.apply(client, content): FileInode`, `DirectoryInode.apply(client, content): DirectoryInode`, `Inode.toArray: Array[Byte]`, `Inode.toDataBuffer: DataBuffer` (all as today); generated `org.aspen_ddp.aspen.amoebafs.codec.*`
+- Produces: `Inode.apply(client: AspenClient, content: DataBuffer): Inode`, `FileInode.apply(client, content): FileInode`, `DirectoryInode.apply(client, content): DirectoryInode`, `Inode.toArray: Array[Byte]`, `Inode.toDataBuffer: DataBuffer` (all as today); generated `org.aspen_ddp.amoebafs.codec.*`
 
 - [ ] **Step 1: Write the schema**, `src/main/protobuf/amoebafs.proto`
 
@@ -50,7 +50,7 @@ syntax = "proto3";
 
 // AmoebaFS's own persisted formats. Imports nothing from Aspen's codec.proto: AmoebaFS will move to its own repository.
 // Aspen values (object pointers, TKVL roots) are bytes in the encodings Aspen defines for them.
-package org.aspen_ddp.aspen.amoebafs.codec;
+package org.aspen_ddp.amoebafs.codec;
 
 option java_multiple_files = true;
 
@@ -111,7 +111,7 @@ message FIFOContent {}
 - [ ] **Step 2: Write the failing tests**, `InodeSuite.scala`. No client is needed: decoding a `Root` only stores it, so pass `null`.
 
 ```scala
-package org.aspen_ddp.aspen.amoebafs
+package org.aspen_ddp.amoebafs
 
 import com.google.protobuf.ByteString
 import org.aspen_ddp.aspen.client.PoolObjectAllocatorId
@@ -265,9 +265,9 @@ Expected: all PASS, including the AmoebaFS suites and `ProgramBoundarySuite`, wi
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/main/protobuf/amoebafs.proto src/main/scala/org/aspen_ddp/aspen/amoebafs/Inode.scala \
-  src/main/scala/org/aspen_ddp/aspen/amoebafs/Timespec.scala \
-  src/test/scala/org/aspen_ddp/aspen/amoebafs/InodeSuite.scala \
+git add src/main/protobuf/amoebafs.proto src/main/scala/org/aspen_ddp/amoebafs/Inode.scala \
+  src/main/scala/org/aspen_ddp/amoebafs/Timespec.scala \
+  src/test/scala/org/aspen_ddp/amoebafs/InodeSuite.scala \
   src/main/scala/org/aspen_ddp/aspen/common/network/CLAUDE.md CLAUDE.md Todo.txt
 git commit -m "amoebafs: inodes are encoded with Protocol Buffers"
 ```

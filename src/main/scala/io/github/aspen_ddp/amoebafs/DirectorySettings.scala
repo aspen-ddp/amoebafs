@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import java.util.UUID
 
-import io.github.aspen_ddp.aspen.amoebafs.error.CorruptedInode
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleImplementations
+import io.github.aspen_ddp.amoebafs.error.CorruptedInode
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleImplementations
 import io.github.aspen_ddp.aspen.client.ObjectAllocatorId
 
 /** What a directory sets for everything created in and below it. A setting it lacks is that of its nearest

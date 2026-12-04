@@ -1,11 +1,11 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.{AllocationError, FatalReadError, StopRetrying, Transaction, TransactionCreationError,
   TransientReadError}
 import io.github.aspen_ddp.aspen.client.tkvl.{BrokenTree, CorruptedLinkedList, InvalidRoot}
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidInode, UnknownAllocator}
+import io.github.aspen_ddp.amoebafs.error.{InvalidInode, UnknownAllocator}
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectRevision}
-import io.github.aspen_ddp.aspen.amoebafs.{BaseFile, BlockDeviceInode, CharacterDeviceInode, DirectoryInode, FileMode,
+import io.github.aspen_ddp.amoebafs.{BaseFile, BlockDeviceInode, CharacterDeviceInode, DirectoryInode, FileMode,
   FileSystem, Inode, InodePointer, SetAttributes, SettingsChange, Timespec}
 import scribe.Logging
 

@@ -1,11 +1,11 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.TestTransactions
 
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryPointer, FileInode, FilePointer}
+import io.github.aspen_ddp.amoebafs.{DirectoryPointer, FileInode, FilePointer}
 import io.github.aspen_ddp.aspen.client.{Transaction, TransactionCreationError}
 import io.github.aspen_ddp.aspen.common.DataBuffer
-import io.github.aspen_ddp.aspen.amoebafs.Directory
+import io.github.aspen_ddp.amoebafs.Directory
 
 import scala.concurrent.Future
 

@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.*
-import io.github.aspen_ddp.aspen.amoebafs.error.{CircularAncestors, CorruptedInode, UnknownAllocator,
+import io.github.aspen_ddp.amoebafs.*
+import io.github.aspen_ddp.amoebafs.error.{CircularAncestors, CorruptedInode, UnknownAllocator,
   UnsuitableDataAllocator, UnusableImplementation}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.FileImplementationSuite.{OtherDirectory, OtherDirectoryImplementation,
+import io.github.aspen_ddp.amoebafs.impl.simple.FileImplementationSuite.{OtherDirectory, OtherDirectoryImplementation,
   OtherFile, OtherFileImplementation}
 import io.github.aspen_ddp.aspen.client.tkvl.{NodeAllocator, Root}
 import io.github.aspen_ddp.aspen.client.{AllocationError, GroupObjectAllocatorId, ObjectAllocator, ObjectAllocatorId,

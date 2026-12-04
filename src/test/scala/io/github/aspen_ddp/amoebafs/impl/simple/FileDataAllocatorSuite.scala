@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.error.{UnknownAllocator, UnsuitableDataAllocator}
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, FileInode, FilePointer, FileSystem}
+import io.github.aspen_ddp.amoebafs.error.{UnknownAllocator, UnsuitableDataAllocator}
+import io.github.aspen_ddp.amoebafs.{Directory, FileInode, FilePointer, FileSystem}
 import io.github.aspen_ddp.aspen.client.tkvl.{Root, SinglePoolNodeAllocator}
 import io.github.aspen_ddp.aspen.client.{AllocationError, GroupObjectAllocatorId, ObjectAllocatorId, PoolObjectAllocatorId}
 import io.github.aspen_ddp.aspen.common.DataBuffer

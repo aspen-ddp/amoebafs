@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
-import io.github.aspen_ddp.aspen.amoebafs.{FIFO, FIFOInode, FIFOPointer, FileSystem}
+import io.github.aspen_ddp.amoebafs.{FIFO, FIFOInode, FIFOPointer, FileSystem}
 
 class SimpleFIFO(override val pointer: FIFOPointer,
                  initialInode: FIFOInode,

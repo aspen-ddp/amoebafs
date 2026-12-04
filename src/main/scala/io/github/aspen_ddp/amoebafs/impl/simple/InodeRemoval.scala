@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.Transaction
 import io.github.aspen_ddp.aspen.common.objects.{ObjectRefcount, ObjectRevision}
-import io.github.aspen_ddp.aspen.amoebafs.{FileSystem, Inode, InodePointer, Timespec}
-import io.github.aspen_ddp.aspen.amoebafs.error.InvalidInode
+import io.github.aspen_ddp.amoebafs.{FileSystem, Inode, InodePointer, Timespec}
+import io.github.aspen_ddp.amoebafs.error.InvalidInode
 
 import scala.concurrent.{ExecutionContext, Future}
 

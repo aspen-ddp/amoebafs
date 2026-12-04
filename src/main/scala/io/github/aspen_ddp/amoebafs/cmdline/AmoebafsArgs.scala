@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.cmdline
+package io.github.aspen_ddp.amoebafs.cmdline
 
 import io.github.aspen_ddp.aspen.cmdline.{ClientArgs, ProgramArgs}
 

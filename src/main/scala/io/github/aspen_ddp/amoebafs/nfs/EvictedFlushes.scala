@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
 import com.github.benmanes.caffeine.cache.Ticker
 import com.github.blemale.scaffeine.{Cache, Scaffeine}
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidInode, WriteFailed}
+import io.github.aspen_ddp.amoebafs.error.{InvalidInode, WriteFailed}
 
 import scala.concurrent.duration.*
 import scala.concurrent.{ExecutionContext, Future}

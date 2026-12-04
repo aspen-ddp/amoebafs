@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import scala.language.implicitConversions
 import io.github.aspen_ddp.aspen.client.Transaction
@@ -6,7 +6,7 @@ import io.github.aspen_ddp.aspen.client.tkvl.{PutRequirement, RootManager, Tiere
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, Key, Value}
 import io.github.aspen_ddp.aspen.common.transaction.KeyValueUpdate
 import io.github.aspen_ddp.aspen.common.transaction.KeyValueUpdate.DoesNotExist
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryPointer, FileSystem, Inode, InodePointer, InodeTable}
+import io.github.aspen_ddp.amoebafs.{DirectoryPointer, FileSystem, Inode, InodePointer, InodeTable}
 
 import scala.concurrent.{ExecutionContext, Future}
 

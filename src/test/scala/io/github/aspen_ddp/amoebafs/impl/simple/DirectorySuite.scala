@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import java.nio.charset.StandardCharsets
 import io.github.aspen_ddp.aspen.PinAudit
@@ -7,8 +7,8 @@ import io.github.aspen_ddp.aspen.client.{TestTransactions, Transaction}
 import io.github.aspen_ddp.aspen.client.tkvl.{BrokenTree, Root, RootAlreadyModified, SinglePoolNodeAllocator, TieredKeyValueList}
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, Delete, Insert, IntegerKeyOrdering, Key, KeyAlreadyExists, LexicalKeyOrdering, ObjectPointer, ObjectRevision}
 import io.github.aspen_ddp.aspen.common.transaction.KeyValueUpdate
-import io.github.aspen_ddp.aspen.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory, InvalidInode, IsADirectory, MoveIntoOwnSubtree, NameTooLong, NotADirectory}
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, FileInode, FileMode, FilePointer, FileSystem, Inode, InodePointer, Timespec}
+import io.github.aspen_ddp.amoebafs.error.{DirectoryEntryDoesNotExist, DirectoryEntryExists, DirectoryNotEmpty, HardLinkToDirectory, InvalidInode, IsADirectory, MoveIntoOwnSubtree, NameTooLong, NotADirectory}
+import io.github.aspen_ddp.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, FileInode, FileMode, FilePointer, FileSystem, Inode, InodePointer, Timespec}
 import io.github.aspen_ddp.aspen.common.DataBuffer
 
 import java.util.concurrent.atomic.AtomicBoolean
@@ -612,7 +612,7 @@ class DirectorySuite extends FilesSystemTestSuite:
   // Each step first sets the ctime far in the past, then checks that the change moved it to the present
   private val staleCtime = Timespec(1, 0)
 
-  private def ctimeStamped(f: io.github.aspen_ddp.aspen.amoebafs.BaseFile)(change: => Future[Unit]): Future[Boolean] =
+  private def ctimeStamped(f: io.github.aspen_ddp.amoebafs.BaseFile)(change: => Future[Unit]): Future[Boolean] =
     for
       _ <- f.setCtime(staleCtime)
       before = System.currentTimeMillis()
@@ -1064,7 +1064,7 @@ class DirectorySuite extends FilesSystemTestSuite:
       // fails at commit with the destination name still present
       attempts = new java.util.concurrent.atomic.AtomicInteger(0)
       racingDst = new SimpleDirectory(bPtr, bRevision, bInode, fs):
-        override def prepareMoveIn(name: String, ptr: io.github.aspen_ddp.aspen.amoebafs.InodePointer)
+        override def prepareMoveIn(name: String, ptr: io.github.aspen_ddp.amoebafs.InodePointer)
                                   (using tx: Transaction): Future[Unit] =
           super.prepareMoveIn(name, ptr).flatMap: _ =>
             if attempts.incrementAndGet() == 1 then b.rename("racer", "target") else Future.unit

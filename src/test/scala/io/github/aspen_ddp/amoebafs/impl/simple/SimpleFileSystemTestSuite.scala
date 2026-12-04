@@ -1,10 +1,10 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.TestTransactions
 
 import io.github.aspen_ddp.aspen.client.{PoolObjectAllocatorId, Transaction}
 import io.github.aspen_ddp.aspen.common.objects.IntegerKeyOrdering
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryInode, DirectoryPointer, FileInode, FileType}
+import io.github.aspen_ddp.amoebafs.{DirectoryInode, DirectoryPointer, FileInode, FileType}
 import io.github.aspen_ddp.aspen.client.tkvl.{Root, SinglePoolNodeAllocator}
 
 import scala.concurrent.Future

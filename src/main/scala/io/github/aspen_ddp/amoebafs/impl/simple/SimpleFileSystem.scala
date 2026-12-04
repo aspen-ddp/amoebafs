@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import com.github.benmanes.caffeine.cache.Ticker
 
@@ -11,7 +11,7 @@ import io.github.aspen_ddp.aspen.common.objects.{IntegerKeyOrdering, Key, KeyVal
 import io.github.aspen_ddp.aspen.common.util.{byte2uuid, uuid2byte}
 import io.github.aspen_ddp.aspen.compute.TaskExecutor
 import io.github.aspen_ddp.aspen.compute.impl.SimpleTaskExecutor
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, DirectorySettings,
+import io.github.aspen_ddp.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, DirectorySettings,
   DirectorySettingsCache, EffectiveSettings, FileImplementation, FileMode, FileSystem, FileType, Setting,
   SettingsGossip}
 
@@ -225,6 +225,6 @@ class SimpleFileSystem(aclient: AspenClient,
   override private[amoebafs] val executionContext: scala.concurrent.ExecutionContext = client.clientContext
 
   /** One table for the filesystem's life, so its allocation cursor and its tree's TierCache persist across calls */
-  override private[amoebafs] lazy val inodeTable: io.github.aspen_ddp.aspen.amoebafs.InodeTable = new SimpleInodeTable(this,
+  override private[amoebafs] lazy val inodeTable: io.github.aspen_ddp.amoebafs.InodeTable = new SimpleInodeTable(this,
     new KVObjectRootManager(client, InodeTableRootKey, fsRoot.pointer))
 }

@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.cmdline
+package io.github.aspen_ddp.amoebafs.cmdline
 
-import io.github.aspen_ddp.aspen.amoebafs.*
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleFileSystem}
+import io.github.aspen_ddp.amoebafs.*
+import io.github.aspen_ddp.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleFileSystem}
 import io.github.aspen_ddp.aspen.client.PoolObjectAllocatorId
 import io.github.aspen_ddp.aspen.cmdline.ConfigError
 import io.github.aspen_ddp.aspen.common.metadata.{AllocationGroupState, IDAPolicy}

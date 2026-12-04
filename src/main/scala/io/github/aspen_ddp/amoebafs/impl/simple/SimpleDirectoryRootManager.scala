@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import scala.language.implicitConversions
 import java.nio.{ByteBuffer, ByteOrder}
@@ -6,7 +6,7 @@ import java.util.UUID
 import io.github.aspen_ddp.aspen.client.tkvl.*
 import io.github.aspen_ddp.aspen.client.{AspenClient, DataObjectState, ObjectAllocator, ObjectReader, RegisteredTypeFactory, Transaction}
 import io.github.aspen_ddp.aspen.common.objects.*
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryInode, Inode, Timespec}
+import io.github.aspen_ddp.amoebafs.{DirectoryInode, Inode, Timespec}
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try

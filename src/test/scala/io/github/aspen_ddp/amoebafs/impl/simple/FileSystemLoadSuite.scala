@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.{FileInode, FilePointer, Inode, InodePointer}
-import io.github.aspen_ddp.aspen.amoebafs.error.CorruptedInode
+import io.github.aspen_ddp.amoebafs.{FileInode, FilePointer, Inode, InodePointer}
+import io.github.aspen_ddp.amoebafs.error.CorruptedInode
 import io.github.aspen_ddp.aspen.client.{ReadTimeout, TestTransactions}
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, KeyValueObjectPointer, ObjectRevision}

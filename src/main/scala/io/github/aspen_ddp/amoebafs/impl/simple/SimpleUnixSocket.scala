@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
-import io.github.aspen_ddp.aspen.amoebafs.{FileSystem, UnixSocket, UnixSocketInode, UnixSocketPointer}
+import io.github.aspen_ddp.amoebafs.{FileSystem, UnixSocket, UnixSocketInode, UnixSocketPointer}
 
 class SimpleUnixSocket(override val pointer: UnixSocketPointer,
                        initialInode: UnixSocketInode,

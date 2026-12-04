@@ -40,7 +40,7 @@ Each is pinned by a test in the task named.
 
 ## File Structure
 
-All under `src/main/scala/org/aspen_ddp/aspen/amoebafs/` unless stated.
+All under `src/main/scala/org/aspen_ddp/amoebafs/` unless stated.
 
 | File | Responsibility |
 |---|---|
@@ -51,7 +51,7 @@ All under `src/main/scala/org/aspen_ddp/aspen/amoebafs/` unless stated.
 | `error/UnknownAllocator.scala`, `error/UnsuitableDataAllocator.scala`, `error/UnusableImplementation.scala` (new) | `FSError`s |
 | `cmdline/SettingsCommands.scala` (new) | Resolving names and paths, and formatting, for the four commands |
 
-Tests mirror these under `src/test/scala/org/aspen_ddp/aspen/amoebafs/`.
+Tests mirror these under `src/test/scala/org/aspen_ddp/amoebafs/`.
 
 ---
 

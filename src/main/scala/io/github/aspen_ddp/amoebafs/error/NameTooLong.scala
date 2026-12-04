@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs.error
+package io.github.aspen_ddp.amoebafs.error
 
-import io.github.aspen_ddp.aspen.amoebafs.Directory
+import io.github.aspen_ddp.amoebafs.Directory
 
 /** An entry name longer than `Directory.MaxNameLength` UTF-8 bytes (ENAMETOOLONG) */
 case class NameTooLong(name: String) extends FSError {

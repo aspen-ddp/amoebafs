@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
 import org.dcache.nfs.v4.xdr.nfs4_prot
 import org.dcache.oncrpc4j.rpc.{ReplyQueue, RpcAuthTypeUnix, RpcCall, RpcTransport}

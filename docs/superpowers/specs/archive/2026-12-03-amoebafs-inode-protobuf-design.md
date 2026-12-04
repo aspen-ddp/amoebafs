@@ -25,7 +25,7 @@ inode (file implementation type UUID, object allocator UUIDs), which should then
 
 ## Design
 
-- `src/main/protobuf/amoebafs.proto`, package `org.aspen_ddp.aspen.amoebafs.codec`, importing nothing from
+- `src/main/protobuf/amoebafs.proto`, package `org.aspen_ddp.amoebafs.codec`, importing nothing from
   `codec.proto`. sbt already compiles that directory
 - One `Inode` message: the common fields, and a `oneof` with the content of each file type (file, directory, symlink,
   Unix socket, FIFO, character device, block device)

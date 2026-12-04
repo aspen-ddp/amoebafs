@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
 import org.dcache.nfs.v4.{CompoundContext, MDSOperationExecutor}
 import org.dcache.nfs.v4.xdr.{nfs_argop4, nfs_resop4}

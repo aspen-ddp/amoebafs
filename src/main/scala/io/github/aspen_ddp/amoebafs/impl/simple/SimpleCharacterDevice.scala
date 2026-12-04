@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
-import io.github.aspen_ddp.aspen.amoebafs.{CharacterDevice, CharacterDeviceInode, CharacterDevicePointer, FileSystem, Inode}
+import io.github.aspen_ddp.amoebafs.{CharacterDevice, CharacterDeviceInode, CharacterDevicePointer, FileSystem, Inode}
 
 import scala.concurrent.Future
 

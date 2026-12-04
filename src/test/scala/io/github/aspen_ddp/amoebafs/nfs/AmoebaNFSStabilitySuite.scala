@@ -1,10 +1,10 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.{BaseFile, File, FileHandle, FileInode, Inode, PendingChanges, Timespec}
-import io.github.aspen_ddp.aspen.amoebafs.error.{InvalidInode, WriteFailed}
+import io.github.aspen_ddp.amoebafs.{BaseFile, File, FileHandle, FileInode, Inode, PendingChanges, Timespec}
+import io.github.aspen_ddp.amoebafs.error.{InvalidInode, WriteFailed}
 import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleFile}
+import io.github.aspen_ddp.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleFile}
 import org.dcache.nfs.vfs.Stat
 import org.dcache.nfs.vfs.VirtualFileSystem.StabilityLevel
 

@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.nfs
+package io.github.aspen_ddp.amoebafs.nfs
 
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, InodePointer}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleDirectory, SimpleImplementations}
+import io.github.aspen_ddp.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, InodePointer}
+import io.github.aspen_ddp.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleDirectory, SimpleImplementations}
 import io.github.aspen_ddp.aspen.client.{TestTransactions, Transaction}
 import io.github.aspen_ddp.aspen.client.tkvl.{Root, SinglePoolNodeAllocator, TKVLInsert}
 import io.github.aspen_ddp.aspen.common.objects.{Key, Value}

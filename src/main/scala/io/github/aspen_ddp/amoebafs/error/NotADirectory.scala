@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs.error
+package io.github.aspen_ddp.amoebafs.error
 
-import io.github.aspen_ddp.aspen.amoebafs.DirectoryPointer
+import io.github.aspen_ddp.amoebafs.DirectoryPointer
 
 /** A rename or move of a directory would replace `name` of `pointer`, which is not a directory (POSIX ENOTDIR) */
 case class NotADirectory(pointer: DirectoryPointer, name: String) extends FSError {

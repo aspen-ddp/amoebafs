@@ -1,9 +1,9 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.TestTransactions
 
 import io.github.aspen_ddp.aspen.common.DataBuffer
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, FileInode, FilePointer, FileSystem, Inode}
+import io.github.aspen_ddp.amoebafs.{Directory, FileInode, FilePointer, FileSystem, Inode}
 import io.github.aspen_ddp.aspen.client.{InvalidObject, StopRetrying, Transaction}
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.client.tkvl.TieredKeyValueList

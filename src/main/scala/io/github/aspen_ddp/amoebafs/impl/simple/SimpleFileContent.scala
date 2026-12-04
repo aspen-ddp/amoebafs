@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import java.nio.ByteBuffer
 import java.util.UUID
@@ -8,8 +8,8 @@ import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.ida.{AppendableIDA, IDA}
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, Key, ObjectRevision, Value}
 import io.github.aspen_ddp.aspen.compute.{DurableTask, DurableTaskFactory, DurableTaskPointer, TaskEnrollment, TaskExecutor, TaskSuperseded}
-import io.github.aspen_ddp.aspen.amoebafs.FileSystem
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.ContentCache.Page
+import io.github.aspen_ddp.amoebafs.FileSystem
+import io.github.aspen_ddp.amoebafs.impl.simple.ContentCache.Page
 import io.github.aspen_ddp.aspen.client.KeyValueObjectState.ValueState
 import io.github.aspen_ddp.aspen.client.tkvl.{KVObjectRootManager, PutRequirement, Root, TieredKeyValueList}
 

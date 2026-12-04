@@ -1,14 +1,14 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.{IntegrationTestSuite, LaggingStores, TestNetwork}
 import io.github.aspen_ddp.aspen.client.RegisteredTypeFactory
-import io.github.aspen_ddp.aspen.amoebafs.impl.StaticTypeRegistry
+import io.github.aspen_ddp.amoebafs.impl.StaticTypeRegistry
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.client.tkvl.TieredKeyValueList
 import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.ida.IDA
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, ObjectRevision}
-import io.github.aspen_ddp.aspen.amoebafs.{BaseFile, ContentChange, Directory, FileInode, FilePointer, FileSystem, Inode, InodePointer}
+import io.github.aspen_ddp.amoebafs.{BaseFile, ContentChange, Directory, FileInode, FilePointer, FileSystem, Inode, InodePointer}
 
 import scala.concurrent.{Future, Promise}
 import scala.concurrent.duration.{Deadline, DurationInt}

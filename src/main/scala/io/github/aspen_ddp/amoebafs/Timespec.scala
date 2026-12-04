@@ -1,4 +1,4 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 case class Timespec(seconds: Long, nanoseconds: Int) {
   def max(other: Timespec): Timespec = if Timespec.ordering.gteq(this, other) then this else other

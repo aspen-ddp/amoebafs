@@ -1,6 +1,6 @@
-package io.github.aspen_ddp.aspen.amoebafs.error
+package io.github.aspen_ddp.amoebafs.error
 
-import io.github.aspen_ddp.aspen.amoebafs.FileType
+import io.github.aspen_ddp.amoebafs.FileType
 
 import java.util.UUID
 

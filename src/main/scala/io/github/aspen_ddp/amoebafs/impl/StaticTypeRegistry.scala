@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl
+package io.github.aspen_ddp.amoebafs.impl
 
 
 import io.github.aspen_ddp.aspen.client.RegisteredTypeFactory
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.{SimpleDirectory, SimpleDirectoryRootManager, SimpleFileContent,
+import io.github.aspen_ddp.amoebafs.impl.simple.{SimpleDirectory, SimpleDirectoryRootManager, SimpleFileContent,
   SimpleFileRootManager, SimpleImplementations}
 
 object StaticTypeRegistry {

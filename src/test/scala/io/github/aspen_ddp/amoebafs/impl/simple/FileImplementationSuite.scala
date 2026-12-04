@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.*
-import io.github.aspen_ddp.aspen.amoebafs.error.UnknownFileImplementation
+import io.github.aspen_ddp.amoebafs.*
+import io.github.aspen_ddp.amoebafs.error.UnknownFileImplementation
 import io.github.aspen_ddp.aspen.client.internal.allocation.PoolObjectAllocator
 import io.github.aspen_ddp.aspen.client.tkvl.{Root, SinglePoolNodeAllocator}
 import io.github.aspen_ddp.aspen.client.{PoolObjectAllocatorId, RegisteredTypeFactory, Transaction}

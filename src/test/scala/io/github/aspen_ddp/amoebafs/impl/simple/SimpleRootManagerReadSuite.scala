@@ -1,8 +1,8 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.{InterceptingReader, ObjectState, ReadTimeout, TestTransactions}
 import io.github.aspen_ddp.aspen.client.tkvl.{KeyValueListNode, KeyValueListPointer, NoCache, RootManager, TieredKeyValueList}
-import io.github.aspen_ddp.aspen.amoebafs.{DirectoryKey, InodePointer}
+import io.github.aspen_ddp.amoebafs.{DirectoryKey, InodePointer}
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, Key, KeyValueObjectPointer, ObjectPointer, Value}
 
 import scala.concurrent.Future

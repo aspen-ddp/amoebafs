@@ -1,11 +1,11 @@
-package io.github.aspen_ddp.aspen.amoebafs
+package io.github.aspen_ddp.amoebafs
 
 import io.github.aspen_ddp.aspen.client.tkvl.NodeSizeExceeded
 import io.github.aspen_ddp.aspen.client.{AllocationError, StopRetrying, Transaction, TransactionCreationError,
   TransactionOutcomeUnknown}
 import io.github.aspen_ddp.aspen.common.objects.ObjectRevision
-import io.github.aspen_ddp.aspen.amoebafs.error.{FSError, MoveIntoOwnSubtree, NameTooLong}
-import io.github.aspen_ddp.aspen.amoebafs.impl.simple.SimpleBaseFile
+import io.github.aspen_ddp.amoebafs.error.{FSError, MoveIntoOwnSubtree, NameTooLong}
+import io.github.aspen_ddp.amoebafs.impl.simple.SimpleBaseFile
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}

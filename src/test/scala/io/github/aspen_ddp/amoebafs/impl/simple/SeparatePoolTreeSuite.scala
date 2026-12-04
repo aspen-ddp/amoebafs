@@ -1,7 +1,7 @@
-package io.github.aspen_ddp.aspen.amoebafs.impl.simple
+package io.github.aspen_ddp.amoebafs.impl.simple
 
-import io.github.aspen_ddp.aspen.amoebafs.error.DirectoryEntryDoesNotExist
-import io.github.aspen_ddp.aspen.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, FileInode, FilePointer,
+import io.github.aspen_ddp.amoebafs.error.DirectoryEntryDoesNotExist
+import io.github.aspen_ddp.amoebafs.{Directory, DirectoryInode, DirectoryKey, DirectoryPointer, FileInode, FilePointer,
   FileSystem}
 import io.github.aspen_ddp.aspen.client.tkvl.{PutRequirement, Root, SinglePoolNodeAllocator, TieredKeyValueList}
 import io.github.aspen_ddp.aspen.client.{PoolObjectAllocatorId, Transaction}
