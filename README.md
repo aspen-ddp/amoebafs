@@ -26,7 +26,8 @@ the implementation could be extended to support all kinds of features. To name a
 
 AmoebaFS is very much in the experimental stage at the moment. The core functionality is implemented
 but it has seen little practical testing. It consists of about 6k lines of code and is a good example
-of how to design a system on top of Aspen. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
+of how to design a system on top of Aspen. AmoebaFS's own [Architecture](docs/Architecture.md) document describes
+its design and is the place to start with the codebase. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
 [Architecture](https://github.com/aspen-ddp/aspen/blob/main/docs/Architecture.md) documents for additional information.
 
 ### Placement by media type and region
