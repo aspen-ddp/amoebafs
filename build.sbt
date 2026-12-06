@@ -1,6 +1,6 @@
 // Aspen is not published to a public repository yet: run "sbt publishLocal" in a checkout of it, and again after every
 // change to it that should be seen here
-val aspenVersion = "0.1-SNAPSHOT"
+val aspenVersion = "0.6-SNAPSHOT"
 
 lazy val root = (project in file(".")).
   settings(
