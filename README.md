@@ -6,11 +6,12 @@ to provide a distributed system with maximal flexibility and the ability to adap
 on-the-fly to a changing runtime environment. This is why it was named after the
 mighty Amoeba.
 
-Presently, AmoebaFS consists of a very simple and straight-forward implementation
+Presently, AmoebaFS consists of a simple and straight-forward implementation
 of a traditional POSIX file system that is exported to the outside world as NFSv4.1
 via the dCache NFS library. Aspen is an extremely flexible system though and AmoebaFS
-can take advantage of that in a number of ways. Beyond the basics currently provided,
-the implementation could be extended to support all kinds of features. To name a few:
+can take advantage of that in a number of ways. It already has a few unique tricks up
+its sleeve, which are described in the next section, and there are a lot of directions
+this codebase could go in the future. To name a few:
 
 * UnionFS style system. Read-only root w/ CopyOnWrite to writable layers
 * All writes to NVMe w/ background migration to slower media
@@ -25,7 +26,7 @@ the implementation could be extended to support all kinds of features. To name a
 ## Current Status
 
 AmoebaFS is very much in the experimental stage at the moment. The core functionality is implemented
-but it has seen little practical testing. It consists of about 6k lines of code and is a good example
+but it has seen little practical testing. It consists of about 4k lines of code and is a good example
 of how to design a system on top of Aspen. AmoebaFS's own [Architecture](docs/Architecture.md) document describes
 its design and is the place to start with the codebase. Please refer to Aspen's [Readme](https://github.com/aspen-ddp/aspen/blob/main/README.md) and
 [Architecture](https://github.com/aspen-ddp/aspen/blob/main/docs/Architecture.md) documents for additional information.
