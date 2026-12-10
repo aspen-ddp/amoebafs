@@ -3,7 +3,7 @@ package io.github.aspen_ddp.amoebafs.cmdline
 import io.github.aspen_ddp.amoebafs.error.UnsuitableDataAllocator
 import io.github.aspen_ddp.amoebafs.impl.simple.SimpleFileSystem
 import io.github.aspen_ddp.aspen.client.{AspenClient, ObjectAllocator}
-import io.github.aspen_ddp.aspen.cmdline.ConfigError
+import io.github.aspen_ddp.aspen.cmdline.{CommandSupport, ConfigError}
 import io.github.aspen_ddp.aspen.common.objects.KeyAlreadyExists
 
 import java.util.UUID
@@ -19,7 +19,7 @@ object CreateCommand:
     given ExecutionContext = client.clientContext
 
     def find(nameOrUUID: String): Future[ObjectAllocator] =
-      SettingsCommands.allocatorId(client, nameOrUUID).flatMap(client.getAllocator)
+      CommandSupport.allocatorId(client, nameOrUUID).flatMap(client.getAllocator)
 
     def findOptional(nameOrUUID: Option[String]): Future[Option[ObjectAllocator]] =
       Future.traverse(nameOrUUID.toList)(find).map(_.headOption)

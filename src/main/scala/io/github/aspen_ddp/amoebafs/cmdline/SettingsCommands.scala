@@ -5,6 +5,7 @@ import io.github.aspen_ddp.amoebafs.error.{InvalidInode, RootNeedsAllocator, Unk
   UnusableImplementation}
 import io.github.aspen_ddp.amoebafs.impl.simple.SimpleImplementations
 import io.github.aspen_ddp.aspen.client.{AspenClient, GroupObjectAllocatorId, ObjectAllocatorId, PoolObjectAllocatorId}
+import io.github.aspen_ddp.aspen.cmdline.CommandSupport.{allocatorId, allocators}
 import io.github.aspen_ddp.aspen.cmdline.ConfigError
 
 import java.util.UUID
@@ -69,28 +70,6 @@ object SettingsCommands:
         .flatMap(command)
         .recover:
           case _: InvalidInode => throw movedMeanwhile(path)
-
-  /** The names and ids of all storage pools and allocation groups */
-  private def allocators(client: AspenClient): Future[List[(String, ObjectAllocatorId)]] =
-    given ExecutionContext = client.clientContext
-    for
-      pools <- client.listStoragePools()
-      groups <- client.listAllocationGroups()
-    yield
-      pools.map((name, id) => (name, PoolObjectAllocatorId(id))) ++
-        groups.map((name, id) => (name, GroupObjectAllocatorId(id)))
-
-  /** The storage pool or allocation group with this name or UUID */
-  def allocatorId(client: AspenClient, nameOrUUID: String): Future[ObjectAllocatorId] =
-    given ExecutionContext = client.clientContext
-    allocators(client).map: all =>
-      val byUUID = all.filter((_, id) => id.uuid.toString.equalsIgnoreCase(nameOrUUID))
-      val found = if byUUID.nonEmpty then byUUID else all.filter((name, _) => name == nameOrUUID)
-      found match
-        case List((_, id)) => id
-        case Nil => throw ConfigError(s"No storage pool or allocation group has the name or UUID '$nameOrUUID'")
-        case _ => throw ConfigError(
-          s"Both a storage pool and an allocation group are named '$nameOrUUID'. Give the UUID of one")
 
   /** The change of an allocator setting that `ref` asks for: the name or UUID of a storage pool or allocation group, or
     * "none" to remove the setting, which is Some(None)
