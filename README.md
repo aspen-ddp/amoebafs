@@ -3,8 +3,7 @@
 AmoebaFS is a distributed file system built on top of [Aspen](https://github.com/aspen-ddp/aspen).
 The goal of AmoebaFS isn't to build a better Ceph or Gluster, rather it is intended
 to provide a distributed system with maximal flexibility and the ability to adapt,
-on-the-fly to a changing runtime environment. This is why it was named after the
-mighty Amoeba.
+on-the-fly to a changing runtime environment, hence the name. 
 
 Presently, AmoebaFS consists of a simple and straight-forward implementation
 of a traditional POSIX file system that is exported to the outside world as NFSv4.1
