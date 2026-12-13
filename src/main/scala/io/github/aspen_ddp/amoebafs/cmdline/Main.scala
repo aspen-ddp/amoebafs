@@ -30,10 +30,7 @@ object Main extends CommandLineProgram[AmoebafsArgs]("amoebafs"):
 
   private def serveArgs(p: ArgParser): List[OptionDef[?, AmoebafsArgs]] =
     import p.*
-    List(
-      clientConfigArg(p),
-      bootstrapHostOption(p),
-
+    clientArgs(p) ::: List(
       networkCacheDirOption(p,
         "Directory in which to cache network lookups across restarts. It must not be shared by two AmoebaFS processes"),
 
@@ -55,14 +52,11 @@ object Main extends CommandLineProgram[AmoebafsArgs]("amoebafs"):
         text(s"$use. Default: <allocator>. Can be changed later with set-allocator").
         action((x, c) => set(c, Some(x)))
 
-    List(
+    clientArgs(p) ::: List(
       allocatorOption("inode", "Inodes")((c, x) => c.copy(inodeAllocator = x)),
       allocatorOption("directory", "Trees of directories, and index trees of files"):
         (c, x) => c.copy(directoryAllocator = x),
       allocatorOption("data", "Content of files")((c, x) => c.copy(dataAllocator = x)),
-
-      clientConfigArg(p),
-      bootstrapHostOption(p),
 
       arg[String]("<filesystem-name>").text("Name of the new filesystem").
         action((x, c) => c.copy(fsName = x)).
@@ -77,10 +71,7 @@ object Main extends CommandLineProgram[AmoebafsArgs]("amoebafs"):
   /** The arguments of every command for the settings of a directory, after its own options */
   private def pathArgs(p: ArgParser): List[OptionDef[?, AmoebafsArgs]] =
     import p.*
-    List(
-      clientConfigArg(p),
-      bootstrapHostOption(p),
-
+    clientArgs(p) ::: List(
       arg[String]("<filesystem-name>").text("Name of the filesystem").
         action((x, c) => c.copy(fsName = x)).
         validate(x => if (x.nonEmpty) success else failure("Filesystem name must not be empty")),
@@ -136,7 +127,7 @@ object Main extends CommandLineProgram[AmoebafsArgs]("amoebafs"):
     Command("create", "Creates a new AmoebaFS filesystem", createArgs,
       c => create_filesystem(c.session, c.fsName, c.allocator, c.inodeAllocator, c.directoryAllocator,
         c.dataAllocator)),
-    Command("list", "Lists all AmoebaFS filesystems", configOnlyArgs,
+    Command("list", "Lists all AmoebaFS filesystems", clientArgs,
       c => list_entries(c.session, "Filesystems", _.listRegisteredIds(FileSystem.RegistryNamespace), identity)),
     Command("set-allocator", "Sets where what is created in and below a directory is stored", setAllocatorArgs,
       c => with_filesystem(c.session, c.fsName): fs =>

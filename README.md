@@ -147,19 +147,25 @@ mkdir -p /tmp/aspen-test
 ./aspen host /tmp/aspen-test/bootstrap-host
 ```
 
-In a second terminal, from the checkout of this repository, create a filesystem. It is stored in
-the storage pool or allocation group given. In a freshly bootstrapped system, use the storage pool
-`aspen-bootstrap`. Any number of filesystems may coexist, each under its own name;
-`./amoebafs list <config>` shows them.
+In a second terminal, from the checkout of this repository, point the `amoebafs` commands at the
+system's client config and create a filesystem. It is stored in the storage pool or allocation
+group given. In a freshly bootstrapped system, use the storage pool `aspen-bootstrap`. Any number
+of filesystems may coexist, each under its own name; `./amoebafs list` shows them.
 ```
-./amoebafs create /tmp/aspen-test/aspen-client-config.yaml myfs aspen-bootstrap
+export ASPEN_CLIENT_CONFIG=/tmp/aspen-test/aspen-client-config.yaml
+./amoebafs create myfs aspen-bootstrap
 ```
+
+Every command finds the client config the way Aspen's own CLI does: `--config <file>` or
+`--system <name>`, else the `ASPEN_CLIENT_CONFIG` or `ASPEN_SYSTEM` environment variable, else
+`aspen-client-config.yaml` in the current directory or a parent. See "Selecting a system" in
+[Aspen's operation guide](https://github.com/aspen-ddp/aspen/blob/main/docs/Operation.md).
 
 Then launch the AmoebaFS NFS server process to allow clients to attach to the file system via the
 normal NFS mounting process for the client machine. Only NFSv4 (4.1) is served, on TCP port
 2049; NFSv3 is not supported, and no rpcbind service is needed.
 ```
-./amoebafs serve /tmp/aspen-test/aspen-client-config.yaml myfs
+./amoebafs serve myfs
 ```
 
 To use the AmoebaFS file system, just mount it like you would any other NFS filesystem. On Linux,
@@ -181,7 +187,7 @@ options `--inode`, `--directory` and `--data`. They also hold the root directory
 and tree. This creates a filesystem on the allocation group `nvme`, with the content of files
 on spinning disks:
 ```
-$ ./amoebafs create --data archive-hdd aspen-client-config.yaml myfs nvme
+$ ./amoebafs create --data archive-hdd myfs nvme
 ```
 The inode table and the filesystem's internal objects, such as its tasks, always stay in the
 filesystem's allocator.
@@ -218,9 +224,9 @@ Paths are absolute within the filesystem, and symlinks in them are not followed.
 everything new below `/foo/bar` on NVMe, except for the content of files, which goes to
 spinning disks in the whole filesystem:
 ```
-$ ./amoebafs set-allocator --inode nvme --directory nvme aspen-client-config.yaml myfs /foo/bar
-$ ./amoebafs set-allocator --data archive-hdd aspen-client-config.yaml myfs /
-$ ./amoebafs show-allocator aspen-client-config.yaml myfs /foo/bar/baz
+$ ./amoebafs set-allocator --inode nvme --directory nvme myfs /foo/bar
+$ ./amoebafs set-allocator --data archive-hdd myfs /
+$ ./amoebafs show-allocator myfs /foo/bar/baz
 Inode:      pool   nvme         5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
 Directory:  pool   nvme         5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
 Data:       group  archive-hdd  91ab3f0e-7c36-4a53-8f4d-2b1f0a9c6e77  set on /
