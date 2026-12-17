@@ -123,7 +123,7 @@ lot of room. Some directions this codebase could go:
 * **Specialized files.** Implementations tuned for concurrent writers, or for append-only logs
 * **Cross-application transactions.** Every application built on Aspen shares one transaction model.
   A single atomic transaction could create a file in AmoebaFS, update a block device from
-  [amoeba-disk](https://github.com/aspen-ddp/amoeba-disk) and record the change in an application of
+  [amoebadisk](https://github.com/aspen-ddp/amoebadisk) and record the change in an application of
   your own, with no two-phase commit to engineer
 
 Each one can be added without a new file system or a migration, beside what already exists, and
