@@ -4,7 +4,7 @@ import io.github.aspen_ddp.aspen.client.TestTransactions
 
 import io.github.aspen_ddp.aspen.IntegrationTestSuite
 import io.github.aspen_ddp.aspen.client.Transaction
-import io.github.aspen_ddp.aspen.client.tkvl.{InvalidRoot, Root}
+import io.github.aspen_ddp.aspen.client.tkvl.{InvalidRoot, Root, RootId}
 import io.github.aspen_ddp.aspen.common.Radicle
 import org.scalatest.Assertion
 
@@ -83,7 +83,7 @@ class SimpleRootManagerDecodeSuite extends IntegrationTestSuite {
   /** prepareRootUpdate decodes the inode it rewrites, and must fail the same way */
   private def prepareRootUpdateResult(rm: io.github.aspen_ddp.aspen.client.tkvl.RootManager): Future[Try[Unit]] =
     given tx: Transaction = TestTransactions.replaySafe(client.newTransaction())
-    withTimeout("prepareRootUpdate", rm.prepareRootUpdate(1, None).transform(Success(_)))
+    withTimeout("prepareRootUpdate", rm.prepareRootUpdate(RootId(1, None), 1, None).transform(Success(_)))
 
   private def assertInvalidRootUpdate(result: Try[Unit]): Assertion =
     withClue(s"expected an InvalidRoot carrying a cause, got $result: "):

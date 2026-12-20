@@ -82,13 +82,20 @@ class SimpleDirectoryRootManager(client: AspenClient,
     arr
   }
 
-  /** A malformed inode fails the update with InvalidRoot carrying the decode failure as its cause. */
-  override def prepareRootUpdate(newTier: Int,
+  /** A malformed inode fails the update with InvalidRoot carrying the decode failure as its cause. A stored root
+    * other than `from` aborts the transaction with RootChanged, staging nothing; otherwise the inode is overwritten
+    * at the revision of the same read.
+    */
+  override def prepareRootUpdate(from: RootId, newTier: Int,
                                  onewRoot: Option[ObjectPointer])(using tx: Transaction): Future[Unit] =
     client.read(inodePointer).map: inodeDos =>
       val inode =
         try DirectoryInode(client, inodeDos.data)
         catch case cause: Throwable => throw new InvalidRoot(cause)
+
+      val stored = inode.contents
+      if !from.matches(stored.tier, stored.orootObject) then
+        tx.abortAndThrow(RootChanged(from, RootId(stored.tier, stored.orootObject)))
 
       val nextRoot = inode.contents.copy(tier = newTier, orootObject = onewRoot)
       tx.overwrite(inodePointer, inodeDos.revision, touched(inode.setContentTree(nextRoot)).toArray)

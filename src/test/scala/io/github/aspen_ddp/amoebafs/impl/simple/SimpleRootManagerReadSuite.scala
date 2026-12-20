@@ -1,7 +1,8 @@
 package io.github.aspen_ddp.amoebafs.impl.simple
 
 import io.github.aspen_ddp.aspen.client.{InterceptingReader, ObjectState, ReadTimeout, TestTransactions}
-import io.github.aspen_ddp.aspen.client.tkvl.{KeyValueListNode, KeyValueListPointer, NoCache, RootManager, TieredKeyValueList}
+import io.github.aspen_ddp.aspen.client.tkvl.{KeyValueListNode, KeyValueListPointer, NoCache, RootChanged, RootId,
+  RootManager, TieredKeyValueList}
 import io.github.aspen_ddp.amoebafs.{DirectoryKey, InodePointer}
 import io.github.aspen_ddp.aspen.common.objects.{DataObjectPointer, Key, KeyValueObjectPointer, ObjectPointer, Value}
 
@@ -74,3 +75,37 @@ class SimpleRootManagerReadSuite extends FilesSystemTestSuite:
       assert(tier == 0)
       assert(onode.isEmpty)
       assert(empty)
+
+  /** A root update decided from a root other than the one stored: same tier, another object's id */
+  private def refusesStaleRoot(rm: RootManager, other: ObjectPointer) =
+    for
+      before <- rm.readStoredRoot()
+      tx = TestTransactions.replaySafe(client.newTransaction())
+      err <- rm.prepareRootUpdate(RootId(before.tier, Some(other)), before.tier, None)(using tx).failed
+      after <- rm.readStoredRoot()
+    yield
+      err shouldBe a [RootChanged]
+      err.asInstanceOf[RootChanged].found shouldBe RootId(before.tier, before.orootObject)
+      assert(tx.isEmpty)
+      assert(tx.result.value.flatMap(_.failed.toOption).exists(_.isInstanceOf[RootChanged]))
+      after.orootObject.map(_.id) shouldBe before.orootObject.map(_.id)
+
+  atest("a directory root update decided from another root is refused, staging nothing"):
+    for
+      inode <- populatedRootDirectory()
+      _ <- refusesStaleRoot(new SimpleDirectoryRootManager(client, inode), inode)
+    yield succeed
+
+  atest("a file root update decided from another root is refused, staging nothing"):
+    for
+      inode <- populatedRootDirectory()
+      dirRm = new SimpleDirectoryRootManager(client, inode)
+      ofoo <- new TieredKeyValueList(client, dirRm).get(DirectoryKey.entryKey("foo"))
+      filePtr = InodePointer(ofoo.get.value.bytes).pointer
+      fileRm = new SimpleFileRootManager(client, filePtr)
+      tx = TestTransactions.replaySafe(client.newTransaction())
+      _ <- new TieredKeyValueList(client, fileRm).set(Key(1), Value(Array[Byte](1)))(using tx)
+      _ <- tx.commit()
+      _ <- waitForTransactionsToComplete()
+      _ <- refusesStaleRoot(fileRm, filePtr)
+    yield succeed
