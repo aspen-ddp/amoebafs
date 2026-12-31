@@ -225,7 +225,7 @@ class SettingsCommandsSuite extends FilesSystemTestSuite:
       _ <- populated()
       nvme <- servedPool("nvme")
       archive <- client.createAllocationGroup("archive-hdd", level = 0, ida = Some(net.ida))
-      _ <- setAllocators(fs, "/foo/bar", Some("nvme"), Some("nvme"), None)
+      _ <- setAllocators(fs, "/foo/bar", Some("nvme-1"), Some("nvme-1"), None)
       _ <- setAllocators(fs, "/", None, None, Some("archive-hdd"))
       below <- showAllocators(fs, "/foo/bar/baz")
       on <- showAllocators(fs, "/foo/bar")
@@ -233,8 +233,8 @@ class SettingsCommandsSuite extends FilesSystemTestSuite:
     yield
       val default = s"pool   aspen-bootstrap  ${radicle.poolId.uuid}  set on /"
       below should be (
-        s"""Inode:      pool   nvme         ${nvme.uuid}  set on /foo/bar
-           |Directory:  pool   nvme         ${nvme.uuid}  set on /foo/bar
+        s"""Inode:      pool   nvme-1       ${nvme.uuid}  set on /foo/bar
+           |Directory:  pool   nvme-1       ${nvme.uuid}  set on /foo/bar
            |Data:       group  archive-hdd  ${archive.uuid}  set on /""".stripMargin)
       on should be (below)
       above should be (
@@ -246,7 +246,7 @@ class SettingsCommandsSuite extends FilesSystemTestSuite:
     for
       _ <- populated()
       nvme <- servedPool("nvme")
-      _ <- setAllocators(fs, "/foo", Some("nvme"), Some(metadataGroupName), Some(metadataPoolName))
+      _ <- setAllocators(fs, "/foo", Some("nvme-1"), Some(metadataGroupName), Some(metadataPoolName))
       foo <- directory("foo")
       _ <- foo.createFile("placed", mode = 0, uid = 1, gid = 2)
       _ <- foo.createFIFO("fifo", mode = 0, uid = 1, gid = 2)
@@ -257,10 +257,10 @@ class SettingsCommandsSuite extends FilesSystemTestSuite:
     yield
       val width = metadataGroupName.length.max(metadataPoolName.length)
       placed should be (
-        s"""Inode:  pool   ${"nvme".padTo(width, ' ')}  ${nvme.uuid}
+        s"""Inode:  pool   ${"nvme-1".padTo(width, ' ')}  ${nvme.uuid}
            |Index:  group  ${metadataGroupName.padTo(width, ' ')}  ${metadataGroup.uuid}
            |Data:   pool   ${metadataPoolName.padTo(width, ' ')}  ${metadataPool.uuid}""".stripMargin)
-      fifo should be (s"Inode:  pool  nvme  ${nvme.uuid}")
+      fifo should be (s"Inode:  pool  nvme-1  ${nvme.uuid}")
       link should be (s"Inode:  pool  aspen-bootstrap  ${radicle.poolId.uuid}")
 
   atest("show-implementation shows a directory's settings and a file's implementation"):

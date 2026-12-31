@@ -10,7 +10,7 @@ import io.github.aspen_ddp.aspen.client.{AllocationError, GroupObjectAllocatorId
   PoolObjectAllocatorId, RegisteredTypeFactory}
 import io.github.aspen_ddp.aspen.common.DataBuffer
 import io.github.aspen_ddp.aspen.common.allocation_group.AllocationGroupId
-import io.github.aspen_ddp.aspen.common.metadata.{AllocationGroupState, IDAPolicy}
+import io.github.aspen_ddp.aspen.common.metadata.IDAPolicy
 import io.github.aspen_ddp.aspen.common.objects.KeyValueObjectPointer
 import io.github.aspen_ddp.aspen.common.pool.PoolId
 import io.github.aspen_ddp.aspen.common.util.runSequentially
@@ -188,9 +188,9 @@ class CreationSettingsSuite extends FilesSystemTestSuite:
     val data = bytes(20000)
     for
       (_, root) <- bootstrapped()
-      c <- servedPool("c", maxSliceSize = SmallSlices)
       groupId <- client.createAllocationGroup("data", level = 0, maxSliceSize = SmallSlices, ida = Some(net.ida))
-      _ <- AllocationGroupState.addPool(client, c, groupId)
+      _ <- waitForTransactionsToComplete()
+      c <- servedPool("c", maxSliceSize = SmallSlices, allocationGroups = List(groupId))
       d <- mkdir(root, "d")
       _ <- d.changeSettings(allocators(data = group(groupId)))
       file <- mkfile(d, "file")
@@ -396,11 +396,10 @@ class CreationSettingsSuite extends FilesSystemTestSuite:
   atest("a filesystem on a group of two pools is written, loaded again, read and deleted from"):
     val names = (0 until 20).map(i => s"file$i").toList
     for
-      a <- servedPool("a")
-      b <- servedPool("b")
       groupId <- client.createAllocationGroup("both", level = 0, ida = Some(net.ida))
-      _ <- AllocationGroupState.addPool(client, a, groupId)
-      _ <- AllocationGroupState.addPool(client, b, groupId)
+      _ <- waitForTransactionsToComplete()
+      a <- servedPool("a", allocationGroups = List(groupId))
+      b <- servedPool("b", allocationGroups = List(groupId))
       groupAllocator <- client.getAllocator(GroupObjectAllocatorId(groupId))
       (_, fsRoot) <- SimpleFileSystem.create(client, groupAllocator, "test-fs")
       _ <- waitForTransactionsToComplete()
@@ -436,9 +435,9 @@ class CreationSettingsSuite extends FilesSystemTestSuite:
 
   atest("a group without a fixed IDA needs another allocator for data"):
     for
-      a <- servedPool("a")
       groupId <- client.createAllocationGroup("any", level = 0, idaPolicy = IDAPolicy.AllowAll)
-      _ <- AllocationGroupState.addPool(client, a, groupId)
+      _ <- waitForTransactionsToComplete()
+      a <- servedPool("a", allocationGroups = List(groupId))
       groupAllocator <- client.getAllocator(GroupObjectAllocatorId(groupId))
       err <- SimpleFileSystem.create(client, groupAllocator, "test-fs").failed
       _ <- waitForTransactionsToComplete()

@@ -267,11 +267,11 @@ new below `/foo/bar` on NVMe, except for the content of files, which goes to spi
 file system:
 
 ```
-$ ./amoebafs set-allocator --inode nvme --directory nvme myfs /foo/bar
+$ ./amoebafs set-allocator --inode nvme-1 --directory nvme-1 myfs /foo/bar
 $ ./amoebafs set-allocator --data archive-hdd myfs /
 $ ./amoebafs show-allocator myfs /foo/bar/baz
-Inode:      pool   nvme         5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
-Directory:  pool   nvme         5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
+Inode:      pool   nvme-1       5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
+Directory:  pool   nvme-1       5c0c7a52-52e1-4d0b-9b0e-0d6b6d1f3c11  set on /foo/bar
 Data:       group  archive-hdd  91ab3f0e-7c36-4a53-8f4d-2b1f0a9c6e77  set on /
 ```
 

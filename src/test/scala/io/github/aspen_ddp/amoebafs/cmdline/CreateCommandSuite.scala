@@ -2,9 +2,9 @@ package io.github.aspen_ddp.amoebafs.cmdline
 
 import io.github.aspen_ddp.amoebafs.*
 import io.github.aspen_ddp.amoebafs.impl.simple.{FilesSystemTestSuite, SimpleFileSystem}
-import io.github.aspen_ddp.aspen.client.PoolObjectAllocatorId
+import io.github.aspen_ddp.aspen.client.{GroupObjectAllocatorId, PoolObjectAllocatorId}
 import io.github.aspen_ddp.aspen.cmdline.ConfigError
-import io.github.aspen_ddp.aspen.common.metadata.{AllocationGroupState, IDAPolicy}
+import io.github.aspen_ddp.aspen.common.metadata.IDAPolicy
 import io.github.aspen_ddp.aspen.common.pool.PoolId
 import io.github.aspen_ddp.aspen.common.util.runSequentially
 
@@ -45,9 +45,9 @@ class CreateCommandSuite extends FilesSystemTestSuite:
     for
       a <- servedPool("a")
       b <- servedPool("b")
-      _ <- create("one", "a")
+      _ <- create("one", "a-1")
       one <- rootSettings("one")
-      _ <- create("two", a.uuid.toString, inode = Some("b"), data = Some(b.uuid.toString))
+      _ <- create("two", a.uuid.toString, inode = Some("b-1"), data = Some(b.uuid.toString))
       two <- rootSettings("two")
     yield
       one should be (allocators(a, a, a))
@@ -55,24 +55,27 @@ class CreateCommandSuite extends FilesSystemTestSuite:
 
   atest("an allocator named none is an ordinary one"):
     for
-      none <- servedPool("none")
+      groupId <- client.createAllocationGroup("none", level = 0, ida = Some(net.ida))
+      _ <- waitForTransactionsToComplete()
+      _ <- servedPool("a", allocationGroups = List(groupId))
       _ <- create("one", "none", data = Some("none"))
       settings <- rootSettings("one")
     yield
-      settings should be (allocators(none, none, none))
+      val none = Some(GroupObjectAllocatorId(groupId))
+      settings should be (DirectorySettings(none, none, none))
 
   atest("what cannot be used is refused, and the name stays free"):
     val refused = List(
       (() => create("one", "no-such")) -> List("'no-such'"),
-      (() => create("one", "a", inode = Some("typo-i"))) -> List("'typo-i'"),
-      (() => create("one", "a", directory = Some("typo-d"))) -> List("'typo-d'"),
-      (() => create("one", "a", data = Some("typo-c"))) -> List("'typo-c'"),
+      (() => create("one", "a-1", inode = Some("typo-i"))) -> List("'typo-i'"),
+      (() => create("one", "a-1", directory = Some("typo-d"))) -> List("'typo-d'"),
+      (() => create("one", "a-1", data = Some("typo-c"))) -> List("'typo-c'"),
       (() => create("one", "any")) -> List("'any'", "--data"),
-      (() => create("one", "a", data = Some("any"))) -> List("'any'", "no fixed IDA"))
+      (() => create("one", "a-1", data = Some("any"))) -> List("'any'", "no fixed IDA"))
     for
-      a <- servedPool("a")
       any <- client.createAllocationGroup("any", level = 0, idaPolicy = IDAPolicy.AllowAll)
-      _ <- AllocationGroupState.addPool(client, a, any)
+      _ <- waitForTransactionsToComplete()
+      _ <- servedPool("a", allocationGroups = List(any))
       messages <- runSequentially(refused)((attempt, _) => refusal(attempt()))
       names <- client.listRegisteredIds(FileSystem.RegistryNamespace)
     yield
@@ -86,9 +89,9 @@ class CreateCommandSuite extends FilesSystemTestSuite:
   atest("a name already taken is refused"):
     for
       _ <- servedPool("a")
-      id <- create("one", "a")
+      id <- create("one", "a-1")
       _ <- waitForTransactionsToComplete()
-      message <- refusal(create("one", "a"))
+      message <- refusal(create("one", "a-1"))
       names <- client.listRegisteredIds(FileSystem.RegistryNamespace)
     yield
       message should be ("A filesystem named 'one' already exists")
